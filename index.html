@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Allow emojs -->
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" href="images/favImage.png">
+    <script src="script/index.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style/index.css">
+    <title>Sircam Centrale</title>
+</head>
+
+<body>
+
+    <header>
+        <h1>Sircam Centrale</h1>
+    </header>
+
+    <div class="div-menu">
+        <!-- Selection menu, static header -->
+        <nav class="sel-menu" style="font-size: 50px;">
+            <!-- Home -->
+            <button onclick="loadPage('home')">&#x1F3E0; Home</button>
+            <!-- Throtthle -->
+            <button onclick="loadPage('throttle')">&#x1F682; Throttle</button>
+            <!-- Switch -->
+            <button onclick="loadPage('switch')">&#x1F6A5; Switch</button>
+            <!-- Sensor -->
+            <button onclick="loadPage('sensor')">&#x1F4A1; Sensor</button>
+            <!-- Configuration -->
+            <button onclick="loadPage('configuration')">&#x1F527; Configuration</button>
+        </nav>
+    </div>
+
+    <!-- Dinamic page -->
+    <div id="contenuto">
+        ... loading ...
+    </div>
+
+</body>
+
+</html>

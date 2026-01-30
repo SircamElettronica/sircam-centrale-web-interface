@@ -1,0 +1,571 @@
+/* RESET BASE */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    font-size: medium;
+}
+
+/* STRUTTURA */
+body {
+    background: #f2f2f2;
+    padding: 10px;
+    /* Set grid to divide in 3 rows: TITLE, MENU, CONTAINER/CONTENT */
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+header {
+    font-size: larger;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+h2 {
+    font-size: large;
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+h3{
+    font-size: large;
+    text-align: left;
+    margin-top: 5px;
+}
+
+/* Container of all */
+.container {
+    min-height: 0;
+    /* FONDAMENTALE */
+    align-self: stretch;
+    /* sicurezza */
+    /* Grid method */
+    display: grid;
+    /* Single coulmn for the sandard resolution */
+    grid-template-columns: 1fr;
+    grid-gap: 10px;
+    /* Cosmetical */
+    background-color: #dadada;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.div-menu {
+    /* Cosmetical */
+    background-color: #dadada;
+    border-radius: 10px;
+    padding: 10px;
+    /* Distance from the next block */
+    margin-bottom: 10px;
+}
+
+.sel-menu {
+    display: grid;
+    /* Set a single row */
+    grid-auto-flow: column;
+    /* Every column have the same space */
+    grid-auto-columns: 1fr;
+    width: 100%;
+    gap: 5px;
+}
+
+.sel-menu button {
+    padding: 12px 0;
+    border: none;
+    border-radius: 5px;
+    background: #7eb3dd;
+    cursor: pointer;
+    font-size: 1.5rem;
+}
+
+.sel-menu button:hover {
+    background: #8eb8da;
+}
+
+/****************************** THROTTLE ******************************/
+
+/* Track status row */
+.trk-row {
+    /* Set the span */
+    grid-column: 1 / span 2;
+    /* Insert a grid*/
+    display: grid;
+    /* Three columns */
+    grid-template-columns: max-content auto 0.2fr;
+    grid-gap: 10px;
+    /* Cosmetical */
+    background-color: #949494;
+    border-radius: 10px;
+    padding: 10px;
+    /* Stech button to all possible dimensions */
+    align-items: stretch;
+}
+
+/* Track status text */
+.trk-text {
+    text-align: center;
+    align-content: center;
+}
+
+/* Track status value */
+.trk-val {
+    text-align: left;
+    align-content: center;
+}
+
+/* Address selection row */
+.addr-row {
+    /* Set the span */
+    grid-column: 1 / span 2;
+    /* Insert a grid*/
+    display: grid;
+    /* Three columns, two rows */
+    grid-template-columns: max-content 0.5fr max-content;
+    grid-template-rows: auto auto;
+    /* Set the grid */
+    grid-template-areas:
+        "addr-label addr-input addr-sel"
+        "addr-enc addr-enc addr-sel";
+    grid-gap: 10px;
+    justify-content: space-between;
+}
+
+/* LOCO label div */
+.addr-label {
+    /* Grid area label */
+    grid-area: addr-label;
+    text-align: center;
+    align-content: center;
+}
+
+/* Address input */
+.addr-input {
+    /* Grid area label */
+    grid-area: addr-input;
+    text-align: center;
+    align-content: center;
+}
+
+/* Radio button select */
+.addr-enc {
+    /* Grid area label */
+    grid-area: addr-enc;
+    /* Set a new grid */
+    display: grid;
+    /* Set 6 columns */
+    grid-template-columns: auto auto auto auto auto auto;
+    /* Center content */
+    justify-content: space-evenly;
+}
+
+/* Address button */
+.addr-sel {
+    /* Grid area label */
+    grid-area: addr-sel;
+    padding: 2px;
+    height: 100%;
+    width: 100%;
+    font-size: 2rem;
+    text-align: center;
+    border: none;
+    border-radius: 8px;
+    background: #2e85cc;
+    color: rgb(235, 235, 235);
+}
+
+/* Address input */
+.selLocoIn {
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* Function and speed row */
+.function-speed-row {
+    display: grid;
+    grid-template-columns: auto 0.2fr;
+}
+
+/* Funcions comuln */
+.function-column {
+    /* Insert a grid*/
+    display: grid;
+    /* Three columns */
+    grid-template-columns: auto auto auto auto auto;
+    grid-gap: 10px;
+    /* Alignment */
+    align-items: center;
+    justify-content: space-evenly;
+    align-content: space-evenly;
+}
+
+/* Speed column */
+.speed-column {
+    /* Insert a grid*/
+    display: grid;
+    /* one column */
+    grid-template-columns: auto;
+    grid-gap: 10px;
+    /* Alignment */
+    justify-items: center;
+}
+
+/* Speed slider div */
+.speed-slider {
+    /* Rotate verical */
+    writing-mode: sideways-lr
+}
+
+/* Speed buttons */
+.speed-btns {
+    /* Insert a grid*/
+    display: grid;
+    /* Three columns */
+    grid-template-columns: auto auto auto;
+    grid-gap: 10px;
+    /* Center buttons to the colum */
+    justify-content: center;
+}
+
+/* Speed forward button (play style)*/
+.speedBtnFW {
+    /* Size parameter */
+    --size: 30px;
+    /* All borders */
+    box-sizing: border-box;
+    width: var(--size);
+    height: var(--size);
+    border-style: solid;
+    border-width: calc(var(--size)/2) var(--size) calc(var(--size)/2) 0px;
+    border-color: transparent darkgreen transparent transparent;
+    background-color: transparent;
+    text-align: center;
+}
+
+/* STOP animation in IDLE */
+@keyframes blinkSTOP {
+    0% {
+        background-color: darkred;
+    }
+
+    50% {
+        background-color: red;
+    }
+
+    100% {
+        background-color: darkred;
+    }
+}
+
+/* Speed stop button (stop syle) */
+.speedBtnSTOP {
+    /* Size parameter */
+    --size: 30px;
+
+    width: var(--size);
+    height: var(--size);
+    border-width: 0px;
+    background-color: darkred;
+    /* Animation */
+    animation: none;
+}
+
+/* Speed revese button (play style)*/
+.speedBtnRV {
+    /* Size parameter */
+    --size: 30px;
+    /* All borders */
+    box-sizing: border-box;
+    width: var(--size);
+    height: var(--size);
+    border-style: solid;
+    border-width: calc(var(--size)/2) 0px calc(var(--size)/2) var(--size);
+    border-color: transparent transparent transparent darkgreen;
+    background-color: transparent;
+    text-align: center;
+}
+
+/* Default button syle */
+.btn {
+    padding: 2px;
+    font-size: 1rem;
+    text-align: center;
+    border: none;
+    border-radius: 8px;
+    background: #2e85cc;
+    color: rgb(235, 235, 235);
+}
+
+/* track button */
+.trk-btn-b {
+    padding: 2px;
+    text-align: center;
+    border: none;
+    border-radius: 8px;
+    font-size: 2rem;
+    height: 100%;
+    width: 100%;
+    background-color: #bbbbbb;
+    color: black;
+}
+
+/* Function button */
+.funcF {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 0.4rem;
+    border-color: black;
+    border-width: 0.2em;
+    text-align: center;
+    font-size: 1.5rem;
+}
+
+/****************************** SWITCH ******************************/
+.switch-addr-row {
+    /* Insert a grid*/
+    display: grid;
+    /* Set a single row */
+    grid-auto-flow: column;
+    /* Every column have the same space */
+    grid-auto-columns: 1fr;
+    /* Gap columns */
+    grid-gap: 10px;
+}
+
+.switch-table-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 30px;
+}
+
+.switch-table-block {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto auto auto;
+    gap: 10px;
+    justify-items: center;
+    text-align: center;
+    /* Cosmetical */
+    background-color: #c2cfd7;
+    border-radius: 10px;
+    padding: 10px 5px 5px 5px;
+}
+
+.switch-led {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    box-shadow: inset -2px -2px 5px rgba(0, 0, 0, .3);
+}
+
+.switch-led::after {
+    /* Emoji code */
+    content: "\01F31F";
+    /* Occupy the full LED */
+    height: 100%;
+    width: 100%;
+    /* Set the grid display */
+    display: grid;
+    /* Center */
+    align-content: center;
+    justify-content: center;
+    align-items: center;
+    justify-items: center;
+
+    font-size: 1.2rem;
+    opacity: 0;
+    z-index: 1;
+}
+
+.switch-led.pressed::after {
+    opacity: 1;
+}
+
+.switch-led-green {
+    /* Unselected */
+    background: radial-gradient(circle at 30% 30%, #56ab56, #004500);
+}
+
+.switch-led-red {
+    /* Unselected */
+    background: radial-gradient(circle at 30% 30%, #ab5f5f, #590000);
+}
+
+.switch-led.onGreen {
+    /* Selected */
+    background: radial-gradient(circle at 30% 30%, #7fff7f, #00aa00);
+}
+
+.switch-led.onRed {
+    /* Selected */
+    background: radial-gradient(circle at 30% 30%, #ff7f7f, #aa0000);
+}
+
+.switch-number {
+    font-size: 1rem;
+    color: #0044ff;
+}
+
+/****************************** CONFIGURATION LOCKED ******************************/
+
+.cfg-pag-lock-psw-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh;
+}
+
+.cfg-pag-lock-psw-row form {
+    display: grid;
+    grid-auto-columns: 1fr;
+    align-items: center;
+    justify-content: center;
+    background-color: #7eb3dd69;
+    padding: 10px;
+    min-width: 50%;
+    min-height: 50%;
+    border-radius: 10px;
+}
+
+.cfg-pag-lock-psw-row h2 {
+    text-align: center;
+}
+
+.cfg-pag-lock-psw-row p {
+    text-align: center;
+}
+
+.cfg-pag-lock-psw-row .psw-box {
+    position: relative;
+    width: 100%;
+    height: 50px;
+}
+
+.cfg-pag-lock-psw-row input {
+    width: 100%;
+    height: 100%;
+    background-color: transparent;
+    outline: none;
+    border: 2px solid rgba(0, 0, 0, .3);
+    border-radius: 20px;
+    color: black;
+    /* Space for the lock ico */
+    padding-right: 1rem;
+    /* Space for write */
+    padding-left: 1rem;
+}
+
+.input-err {
+    /* Red border */
+    border: 2px solid rgba(255, 0, 0, 0.74);
+    /* Red shadow */
+    box-shadow: 0px 0px 10px 0px rgb(255 0 0);
+}
+
+.psw-lock-ico {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    font-size: 1.3rem;
+    opacity: 0.7;
+}
+
+.cfg-unlock-btn {
+    width: 100%;
+    height: 50px;
+    background-color: #009ad5;
+    border: none;
+    border-radius: 20px;
+    outline: none;
+}
+
+/****************************** CONFIGURATION UNLOKED ******************************/
+
+/* General switch button */
+.toggle-div{
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+}
+
+.toggle {
+    --swBtnWidth: 40px;
+    --swBtnHeight: calc(var(--swBtnWidth)/2);
+    --swBtnBorder-radius: calc(var(--swBtnHeight)/2);
+    --tgl-border-with: 1px;
+    --tgl-padding-inner: 1px;
+
+    display: inline-block;
+    cursor: pointer;
+}
+
+.toggle-input {
+    display: none;
+}
+
+.toggle-fill {
+    position: relative;
+    width: var(--swBtnWidth);
+    height: var(--swBtnHeight);
+    border-radius: calc(var(--swBtnBorder-radius) + var(--tgl-border-with) + var(--tgl-padding-inner));
+    background-color: #e9e9e9;
+    transition: background 0.2s;
+    /* Border */
+    border-color: #5c5c5c;
+    border-width: var(--tgl-border-with);
+    border-style: solid;
+    box-sizing: content-box;
+    /* Padding */
+    padding: var(--tgl-padding-inner);
+}
+
+.toggle-input:checked~.toggle-fill {
+    background-color: #00ff3765;
+    border-color: rgba(0, 105, 18, 0.396);
+}
+
+.toggle-fill::after {
+    /* Need to correctly visualizate it */
+    content: "";
+    position: absolute;
+    top: var(--tgl-padding-inner);
+    left: var(--tgl-padding-inner);
+    height: var(--swBtnHeight);
+    width: var(--swBtnHeight);
+    background-color: #adadad;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.25);
+    border-radius: var(--swBtnBorder-radius);
+    transition: transform 0.2s;
+}
+
+.toggle-input:checked~.toggle-fill::after {
+    transform: translateX(var(--swBtnHeight));
+}
+
+/* End menu bar */
+.cfg-menu-bar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 5px;
+}
+
+.cfg-menu-btn {
+    padding: 5px;
+    border: none;
+    border-radius: 5px;
+    background: #7eb3dd;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.cfg-menu-btn:hover {
+    background: #8eb8da;
+}

@@ -1,0 +1,116 @@
+<div class="container">
+    <h2>Throttle page</h2>
+    <!-- Status track row -->
+    <div class="trk-row">
+        <div class="trk-text">
+            Track status
+        </div>
+        <div id="trk-val" class="trk-val">
+            --
+        </div>
+        <div class="trk-btn">
+            <button id="trk-btn-b" class="trk-btn-b">GO</button>
+        </div>
+    </div>
+
+    <!-- Address selection row -->
+    <div class="addr-row">
+        <div class="addr-label">
+            Locomotive
+        </div>
+        <div class="addr-input">
+            <input type="number" id="selLocoIn" class="selLocoIn" name="selLocoIn" min="0" max="100" step="1"
+                value="0"></input>
+        </div>
+        <div class="addr-enc">
+            <div><input type="radio" id="dcc14" class="addr-enc-radio" name="addr-encoding" value="dcc14">DCC
+                14</input></div>
+            <div><input type="radio" id="dcc28" class="addr-enc-radio" name="addr-encoding" value="dcc28">DCC
+                28</input></div>
+            <div><input type="radio" id="dcc128" class="addr-enc-radio" name="addr-encoding" value="dcc128" checked>DCC
+                128</input></div>
+            <div><input type="radio" id="mmOld" class="addr-enc-radio" name="addr-encoding" value="mmOld">Motorola
+                Old</input></div>
+            <div><input type="radio" id="mmNew" class="addr-enc-radio" name="addr-encoding" value="mmNew">Motorola
+                New</input></div>
+            <div><input type="radio" id="sx" class="addr-enc-radio" name="addr-encoding" value="sx">Selectrix</input>
+            </div>
+        </div>
+        <div class="addr-sel">
+            <button id="addr-sel-btn" class="btn addr-sel">SELECT</button>
+        </div>
+    </div>
+
+    <div class="function-speed-row">
+        <!-- Functions table column -->
+        <div class="function-column">
+            <div>
+                <button id="funcF0" class="funcF" name="funcF0">F0</button>
+            </div>
+            <div>
+                <button id="funcF1" class="funcF" name="funcF1">F1</button>
+            </div>
+            <div>
+                <button id="funcF2" class="funcF" name="funcF2">F2</button>
+            </div>
+            <div>
+                <button id="funcF3" class="funcF" name="funcF3">F3</button>
+            </div>
+            <div>
+                <button id="funcF4" class="funcF" name="funcF4">F4</button>
+            </div>
+            <div>
+                <button id="funcF5" class="funcF" name="funcF5">F5</button>
+            </div>
+            <div>
+                <button id="funcF6" class="funcF" name="funcF6">F6</button>
+            </div>
+            <div>
+                <button id="funcF7" class="funcF" name="funcF7">F7</button>
+            </div>
+            <div>
+                <button id="funcF8" class="funcF" name="funcF8">F8</button>
+            </div>
+            <div>
+                <button id="funcF9" class="funcF" name="funcF9">F9</button>
+            </div>
+            <div>
+                <button id="funcF10" class="funcF" name="funcF10">F10</button>
+            </div>
+            <div>
+                <button id="funcF11" class="funcF" name="funcF11">F11</button>
+            </div>
+            <div>
+                <button id="funcF12" class="funcF" name="funcF12">F12</button>
+            </div>
+            <div>
+                <button id="funcF13" class="funcF" name="funcF13">F13</button>
+            </div>
+            <div>
+                <button id="funcF14" class="funcF" name="funcF14">F14</button>
+            </div>
+        </div>
+
+        <!-- Loco speed column -->
+        <div class="speed-column">
+            <div class="speed-slider">
+                <input type="range" id="selSpeed" class="selSpeed" name="selSpeed" min="0" max="100" value="0"></input>
+            </div>
+            <div id="speed-value" class="speed-value">
+                0
+            </div>
+            <div class="speed-btns">
+                <div class="speed-btn-fw">
+                    <button id="speedBtnFW" class='speedBtnFW' name="speedBtnFW">F</button>
+                </div>
+                <div class="speed-btn-stop">
+                    <button id="speedBtnSTOP" class='speedBtnSTOP' name="speedBtnSTOP"></button>
+                </div>
+                <div class="speed-btn-rev">
+                    <button id="speedBtnRV" class='speedBtnRV' name="speedBtnRV">R</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
